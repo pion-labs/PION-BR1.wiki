@@ -45,7 +45,7 @@ There are customized parameters from the protocol changed in PION-BR1, which are
 * Grid locator
 * Frequency used
 * Signal audio received in the format. wav
-* **Important:** _the audio must be recorded directly from the radio or SDR, if recorded by a speaker the decoding will not be possible_
+* **Important:** _the audio must be recorded directly from the radio or SDR, if recorded by a speaker the decoding will not be possible._
 
 If you want to describe the equipment that was used to capture the signal we will be happy know!
 
