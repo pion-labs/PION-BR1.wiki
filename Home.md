@@ -23,3 +23,5 @@ Amateur radio will be employed as a teaching tool for the students participating
 ### Institutional Support and Partners
 
 The mission will also provide access to students on technologies in space missions and communications; with the incentive to become radio amateurs. The satellite will be launched in partnership with the **Federal University of São Carlos** (UFSCar), the **Brazilian Satellite Olympiad** (OBSAT/MCTI), the **Maua Institute of Technology** (IMT), the **Latin American Space Challenge** (LASC), the **Brazilian Radio Amateur Satellite Corporation** (AMSAT-BR) and the **Brazilian Amateur Radio League** (LABRE).
+
+![](https://firebasestorage.googleapis.com/v0/b/pion-br1.appspot.com/o/PION-BR1%20Parceiros.png?alt=media&token=7596df2c-5fd8-409a-9780-6214ceba1262)
