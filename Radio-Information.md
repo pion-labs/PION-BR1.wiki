@@ -17,13 +17,22 @@ The satellite has a UHF downlink using 1k2 GFSK with NGHam protocol. For trackin
 * Ascending Node Local Time: **TBD**
 * TLE: **TBD**
 
+## For the first weeks past launch PION-BR1 will be on it's safe mode while we asses and understand it's working state and the downlink details will be as following:
+
 ### Downlink Details
 
-* RF_FREQUENCY: **437.3 MHz**
-* RF_BAUDRATE: **1200 bps**
-* RF_FREQ_DEVIATION: **10 kHz**
-* TELEMETRY_INTERVAL: **30s**
-* TELEMETRY_INTERVAL_LOWPOWER: **60s**
+|Property|Value|
+|---|---|
+|Frequency|437.3 MHz|
+|Baudrate|1200bps|
+|Frequency Deviation|10 kHz|
+
+### Downlink Interval
+
+|Power State|Transmission Interval|
+|---|---|
+|Normal Power|30s|
+|Low Power|60s|
 
 ### Protocol Details
 
@@ -33,8 +42,37 @@ The figure below describes the NGHam protocol fields of each packet. For more in
 
 There are customized parameters from the protocol changed in PION-BR1, which are applied for both frequency communications:
 
-* Preamble: _To be informed._
 * Sync. Word: _To be informed._
+
+### Telemetry frame
+
+The bytes recovered after the decoding of the NgHam frames are:
+
+
+|0-3|4|5|6-7|8-9|10-11|12-13|14-15|16-17|18-19|20-21|22-23|24-25|25-26|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|UpTime|State|Antenna|Battery Voltage|Battery Current|Solar Voltage|Solar Current|OBDH Temp|EPS Temp|xMinus Temp|xPlus Temp|zMinusTemp|OBDH Reset Counter|EPS Reset Counter|
+
+The following C struct was used for the data:
+
+```C
+typedef struct __OBDHBeaconData{
+  uint32_t uptime;
+  uint8_t state;
+  uint8_t antennaStatus;
+  uint16_t batteryVoltage;
+  int16_t systemCurrent;
+  uint16_t solarVoltage;
+  int16_t solarCurrent;
+  int16_t obdhTemp;
+  int16_t epsTemp;
+  int16_t xMinusTemp;
+  int16_t xPlusTemp;
+  int16_t zMinusTemp;
+  uint16_t OBDHResetCounter;
+  uint16_t EPSResetCounter;
+}PIONBR1Beacon_t;
+```
 
 ## Amateur Radio Community
 
